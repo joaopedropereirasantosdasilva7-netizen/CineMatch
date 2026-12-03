@@ -1,0 +1,539 @@
+
+.cineai-container {
+    width: min(1000px, 94%);
+    height: 82vh;
+    min-height: 500px;
+    margin: 35px auto;
+    display: flex;
+    flex-direction: column;
+    background: #0b1220;
+    border: 1px solid #24334b;
+    border-radius: 20px;
+    color: #f8fafc;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Cabeçalho */
+
+.cineai-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 26px;
+    background: linear-gradient(135deg, #172943, #101b2e);
+    border-bottom: 1px solid #26364d;
+}
+
+.cineai-avatar {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: #244b83;
+    border: 1px solid #3b70b8;
+    border-radius: 16px;
+    font-size: 25px;
+}
+
+.cineai-header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.cineai-header p {
+    margin: 5px 0 0;
+    color: #9eacc0;
+    font-size: 13px;
+}
+
+.cineai-status {
+    margin-left: auto;
+    color: #65d69a;
+    font-size: 13px;
+}
+
+.cineai-status::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 7px;
+    background: #45d483;
+    border-radius: 50%;
+}
+
+/* Área das mensagens */
+
+.cineai-mensagens {
+    flex: 1;
+    padding: 28px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    scrollbar-width: thin;
+    scrollbar-color: #344b69 transparent;
+}
+
+.cineai-mensagem {
+    display: flex;
+    animation: aparecer 0.25s ease;
+}
+
+.cineai-mensagem.usuario {
+    justify-content: flex-end;
+}
+
+.cineai-bolha {
+    max-width: 75%;
+    padding: 15px 19px;
+    border: 1px solid #2b3d56;
+    border-radius: 5px 18px 18px 18px;
+    background: #17263b;
+    color: #e6edf7;
+    line-height: 1.6;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.cineai-mensagem.usuario .cineai-bolha {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border-color: #3978ee;
+    border-radius: 18px 5px 18px 18px;
+    color: white;
+}
+
+/* Campo de mensagem */
+
+.cineai-form {
+    display: flex;
+    gap: 12px;
+    padding: 20px 24px;
+    background: #111d30;
+    border-top: 1px solid #26364d;
+}
+
+.cineai-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 18px;
+    border: 1px solid #344862;
+    border-radius: 12px;
+    outline: none;
+    background: #0b1525;
+    color: white;
+    font-size: 14px;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.cineai-form input:focus {
+    border-color: #3978ee;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.cineai-form input::placeholder {
+    color: #718096;
+}
+
+.cineai-form button {
+    padding: 0 25px;
+    border: none;
+    border-radius: 12px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.cineai-form button:hover:not(:disabled) {
+    background: #3978ee;
+    transform: translateY(-2px);
+}
+
+.cineai-form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Animação */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 600px) {
+    .cineai-container {
+        width: 100%;
+        height: 85vh;
+        min-height: 450px;
+        margin: 12px auto;
+        border-radius: 12px;
+    }
+
+    .cineai-header {
+        padding: 16px;
+    }
+
+    .cineai-mensagens {
+        padding: 18px;
+    }
+
+    .cineai-bolha {
+        max-width: 90%;
+    }
+
+    .cineai-form {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .cineai-form button {
+        padding: 0 16px;
+    }
+}
+
+/* Organização das mensagens */
+.cineai-mensagem.cineai {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+/* Grade de filmes */
+.cineai-filmes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    max-width: 850px;
+    margin-top: 14px;
+}
+
+/* Card do filme */
+.cineai-filme-card {
+    overflow: hidden;
+    border: 1px solid #2b3d56;
+    border-radius: 12px;
+    background: #111d30;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.cineai-filme-card:hover {
+    transform: translateY(-4px);
+    border-color: #3978ee;
+}
+
+/* Cartaz */
+.cineai-filme-cartaz {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: #17263b;
+}
+
+.cineai-filme-cartaz img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Cartaz indisponível */
+.cineai-cartaz-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    color: #aabbd2;
+    font-size: 30px;
+}
+
+.cineai-cartaz-vazio span {
+    font-size: 12px;
+}
+
+/* Informações */
+.cineai-filme-info {
+    padding: 12px;
+}
+
+.cineai-filme-info h3 {
+    margin: 0 0 9px;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.cineai-filme-info p {
+    margin: 0 0 7px;
+    color: #aabbd2;
+    font-size: 12px;
+}
+
+.cineai-filme-info span {
+    color: #8da4c1;
+    font-size: 11px;
+}
+
+/* Responsividade */
+@media (max-width: 650px) {
+    .cineai-filmes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   CINEMATCH - CINEAI RESPONSIVA
+   Identidade visual: preto e vermelho
+========================================= */
+
+/* Paleta visual */
+.cineai-container {
+    background: #0b0b0b;
+    border-color: #292929;
+    color: #eeeeee;
+}
+
+.cineai-header {
+    background: linear-gradient(135deg, #181818, #0b0b0b);
+    border-bottom-color: #292929;
+}
+
+.cineai-avatar {
+    background: #351014;
+    border-color: #a8202a;
+}
+
+.cineai-mensagens {
+    scrollbar-color: #a8202a transparent;
+}
+
+.cineai-bolha {
+    background: #191919;
+    border-color: #333333;
+    color: #eeeeee;
+}
+
+.cineai-mensagem.usuario .cineai-bolha {
+    background: linear-gradient(135deg, #d9434c, #a91e29);
+    border-color: #e34b55;
+}
+
+.cineai-form {
+    background: #111111;
+    border-top-color: #292929;
+}
+
+.cineai-form input {
+    background: #090909;
+    border-color: #383838;
+}
+
+.cineai-form input:focus {
+    border-color: #d9434c;
+    box-shadow: 0 0 0 3px rgba(217, 67, 76, 0.15);
+}
+
+.cineai-form button {
+    background: #c52d36;
+}
+
+.cineai-form button:hover:not(:disabled) {
+    background: #e0444e;
+}
+
+/* Cards dos filmes */
+.cineai-filme-card {
+    background: #111111;
+    border-color: #303030;
+}
+
+.cineai-filme-card:hover {
+    border-color: #d9434c;
+}
+
+.cineai-filme-cartaz {
+    background: #191919;
+}
+
+/* Evita elementos ultrapassando a tela */
+.cineai-container,
+.cineai-container * {
+    box-sizing: border-box;
+}
+
+.cineai-container {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.cineai-mensagens,
+.cineai-mensagem,
+.cineai-filmes {
+    min-width: 0;
+}
+
+.cineai-filmes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Tablets */
+@media (max-width: 850px) {
+    .cineai-container {
+        width: 96%;
+        height: 82vh;
+        margin: 20px auto;
+    }
+
+    .cineai-mensagens {
+        padding: 20px;
+    }
+
+    .cineai-filmes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    .cineai-container {
+        width: calc(100% - 16px);
+        height: calc(100dvh - 110px);
+        min-height: 400px;
+        margin: 8px auto;
+        border-radius: 12px;
+    }
+
+    .cineai-header {
+        gap: 11px;
+        padding: 13px;
+    }
+
+    .cineai-avatar {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        font-size: 21px;
+    }
+
+    .cineai-header h1 {
+        font-size: 19px;
+    }
+
+    .cineai-header p {
+        font-size: 11px;
+    }
+
+    .cineai-status {
+        font-size: 11px;
+    }
+
+    .cineai-mensagens {
+        padding: 14px 11px;
+        gap: 14px;
+    }
+
+    .cineai-bolha {
+        max-width: 92%;
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+
+    .cineai-mensagem.cineai {
+        width: 100%;
+    }
+
+    .cineai-filmes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin-top: 10px;
+    }
+
+    .cineai-filme-card {
+        border-radius: 9px;
+    }
+
+    .cineai-filme-info {
+        padding: 9px;
+    }
+
+    .cineai-filme-info h3 {
+        font-size: 12px;
+    }
+
+    .cineai-filme-info p {
+        font-size: 11px;
+    }
+
+    .cineai-filme-info span {
+        font-size: 10px;
+    }
+
+    .cineai-form {
+        gap: 7px;
+        padding: 10px;
+    }
+
+    .cineai-form input {
+        width: 0;
+        min-width: 0;
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .cineai-form button {
+        min-height: 44px;
+        padding: 0 13px;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+}
+
+/* Celulares pequenos */
+@media (max-width: 380px) {
+    .cineai-container {
+        width: calc(100% - 10px);
+    }
+
+    .cineai-header {
+        padding: 10px;
+    }
+
+    .cineai-mensagens {
+        padding: 10px 8px;
+    }
+
+    .cineai-filmes {
+        gap: 7px;
+    }
+
+    .cineai-filme-info {
+        padding: 7px;
+    }
+
+    .cineai-form {
+        padding: 8px;
+    }
+
+    .cineai-form button {
+        padding: 0 10px;
+    }
+}

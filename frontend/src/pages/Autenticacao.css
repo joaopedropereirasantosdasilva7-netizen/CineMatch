@@ -1,0 +1,344 @@
+
+/* =========================================
+   CINEMATCH - AUTENTICAÇÃO CINEMATOGRÁFICA
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.pagina-autenticacao {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 16px;
+  overflow: hidden;
+
+  background-image: url('/cinematch-fundo.png');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: #080808;
+}
+
+/* Camada escura sobre o cenário */
+.autenticacao-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+      linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.45),
+          rgba(0, 0, 0, 0.72),
+          rgba(0, 0, 0, 0.45)
+      );
+}
+
+/* Cartão principal */
+.cartao-autenticacao {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 600px;
+  padding: 42px 46px;
+  border: 1px solid rgba(229, 57, 53, 0.45);
+  border-radius: 24px;
+
+  background: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  color: #eeeeee;
+
+  box-shadow:
+      0 0 35px rgba(229, 57, 53, 0.12),
+      0 25px 80px rgba(0, 0, 0, 0.65);
+
+  animation: entrada-cartao 0.7s ease;
+}
+
+.autenticacao-conteudo {
+  width: 100%;
+}
+
+/* Logo */
+.etiqueta {
+  margin: 0 0 38px;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo-cine {
+  color: #ffffff;
+}
+
+.logo-match {
+  color: #e53935;
+}
+
+/* Título e descrição */
+.autenticacao-intro {
+  margin-bottom: 30px;
+}
+
+.autenticacao-intro h1 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: clamp(27px, 5vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.autenticacao-intro p {
+  margin: 0;
+  color: #b7b7b7;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Formulário */
+.cartao-autenticacao form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cartao-autenticacao label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #eeeeee;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.cartao-autenticacao input {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 17px;
+
+  border: 1px solid #444444;
+  border-radius: 11px;
+  outline: none;
+
+  background: rgba(30, 30, 30, 0.85);
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 15px;
+
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.cartao-autenticacao input:focus {
+  border-color: #e53935;
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.16);
+}
+
+.cartao-autenticacao input::placeholder {
+  color: #858585;
+}
+
+/* Botão principal */
+.botao-autenticacao {
+  width: 100%;
+  min-height: 55px;
+  margin-top: 5px;
+  padding: 14px;
+
+  border: none;
+  border-radius: 11px;
+
+  background: linear-gradient(135deg, #ed3434, #c51f2a);
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 800;
+  font-family: inherit;
+
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.botao-autenticacao:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(229, 57, 53, 0.3);
+}
+
+.botao-autenticacao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Mensagem de erro */
+.mensagem-autenticacao {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid rgba(255, 80, 80, 0.3);
+  border-radius: 9px;
+  background: rgba(180, 25, 25, 0.12);
+  color: #ff8585;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Alternar login e cadastro */
+.alternar-autenticacao {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+
+  color: #b7b7b7;
+  font-size: 14px;
+}
+
+.alternar-autenticacao button {
+  padding: 10px 16px;
+  border: 1px solid #d52d32;
+  border-radius: 9px;
+
+  background: #c62828;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.alternar-autenticacao button:hover {
+  background: #e53935;
+}
+
+/* Rodapé */
+.autenticacao-rodape {
+  margin: 32px 0 0;
+  color: #777777;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Animação */
+@keyframes entrada-cartao {
+  from {
+      opacity: 0;
+      transform: translateY(20px);
+  }
+
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .cartao-autenticacao {
+      max-width: 520px;
+      padding: 35px 32px;
+  }
+
+  .pagina-autenticacao {
+      background-position: center;
+  }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+  .pagina-autenticacao {
+      min-height: 100vh;
+      padding: 22px 13px;
+      background-position: center;
+  }
+
+  .autenticacao-overlay {
+      background: rgba(0, 0, 0, 0.65);
+  }
+
+  .cartao-autenticacao {
+      width: 100%;
+      max-width: 440px;
+      padding: 28px 22px;
+      border-radius: 17px;
+  }
+
+  .etiqueta {
+      margin-bottom: 28px;
+      font-size: 21px;
+  }
+
+  .autenticacao-intro {
+      margin-bottom: 25px;
+  }
+
+  .autenticacao-intro h1 {
+      font-size: 27px;
+  }
+
+  .autenticacao-intro p {
+      font-size: 14px;
+  }
+
+  .cartao-autenticacao form {
+      gap: 17px;
+  }
+
+  .cartao-autenticacao input {
+      min-height: 49px;
+      font-size: 16px;
+  }
+
+  .botao-autenticacao {
+      min-height: 50px;
+  }
+
+  .alternar-autenticacao {
+      margin-top: 23px;
+      gap: 9px;
+      font-size: 13px;
+  }
+
+  .autenticacao-rodape {
+      margin-top: 25px;
+  }
+}
+
+/* Celulares pequenos */
+@media (max-width: 380px) {
+  .cartao-autenticacao {
+      padding: 24px 17px;
+  }
+
+  .autenticacao-intro h1 {
+      font-size: 24px;
+  }
+
+  .alternar-autenticacao {
+      font-size: 12px;
+  }
+
+  .alternar-autenticacao button {
+      padding: 9px 12px;
+      font-size: 12px;
+  }
+}
+.cartao-autenticacao {
+  width: 100%;
+  max-width: 620px;
+  padding: 32px 40px;
+  margin: 20px auto;
+}
+
+.autenticacao-conteudo {
+  width: 100%;
+}

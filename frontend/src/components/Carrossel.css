@@ -1,0 +1,144 @@
+
+/* CARROSSEL PRINCIPAL */
+.carrossel {
+  position: relative;
+  width: calc(100% - 48px);
+  max-width: 1180px;
+  height: 480px;
+  margin: 28px auto;
+  overflow: hidden;
+
+  border: 1px solid #303030;
+  border-radius: 12px;
+
+  background: #111;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+/* SLIDES */
+.carrossel-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 48px;
+
+  background-size: cover;
+  background-position: center;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.carrossel-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.72) 48%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+.carrossel-slide.ativo {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* CONTEÚDO */
+.carrossel-conteudo {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  color: #fff;
+}
+
+.carrossel-etiqueta {
+  color: #e53935;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.carrossel-conteudo h1 {
+  margin: 18px 0 14px;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.12;
+}
+
+.carrossel-conteudo p {
+  max-width: 480px;
+  color: #ddd;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* INDICADORES */
+.carrossel-indicadores {
+  display: flex;
+  gap: 9px;
+  margin-top: 28px;
+}
+
+.indicador {
+  width: 28px;
+  height: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: #777;
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s;
+}
+
+.indicador.ativo {
+  width: 48px;
+  background: #e53935;
+}
+
+/* TABLETS */
+@media (max-width: 850px) {
+  .carrossel {
+    width: calc(100% - 40px);
+    height: 420px;
+  }
+
+  .carrossel-slide {
+    padding: 32px;
+  }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+  .carrossel {
+    width: calc(100% - 24px);
+    height: 360px;
+    margin: 16px auto 26px;
+    border-radius: 9px;
+  }
+
+  .carrossel-slide {
+    padding: 24px;
+  }
+
+  .carrossel-conteudo h1 {
+    font-size: 30px;
+  }
+
+  .carrossel-conteudo p {
+    font-size: 14px;
+  }
+}
+
+/* REDUÇÃO DE MOVIMENTO */
+@media (prefers-reduced-motion: reduce) {
+  .carrossel-slide,
+  .indicador {
+    transition: none;
+  }
+}

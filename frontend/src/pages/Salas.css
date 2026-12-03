@@ -1,0 +1,353 @@
+
+.salas-pagina {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 30px 28px 45px;
+  color: #eeeeee;
+}
+
+.salas-intro {
+  margin-bottom: 26px;
+  padding: 30px clamp(22px, 4vw, 38px);
+  border: 1px solid #2d2d2d;
+  border-radius: 9px;
+  background: #111111;
+}
+
+.salas-intro .etiqueta,
+.lista-salas .etiqueta {
+  margin: 0 0 9px;
+  color: #d75b63;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.salas-intro h1 {
+  margin: 10px 0 12px;
+  color: #f5f5f5;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.salas-intro h1 span {
+  color: #df454e;
+}
+
+.salas-intro > p:last-child {
+  max-width: 600px;
+  margin-bottom: 0;
+  color: #a5a5a5;
+  line-height: 1.7;
+}
+
+.salas-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.criar-sala,
+.lista-salas {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #2d2d2d;
+  border-radius: 9px;
+  background: #111111;
+}
+
+.criar-sala h2,
+.lista-salas h2 {
+  margin: 0 0 9px;
+  color: #f2f2f2;
+  font-size: 1.3rem;
+  letter-spacing: -0.3px;
+}
+
+.texto-apoio {
+  color: #999999;
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+/* Formulário da sala */
+.criar-sala form {
+  display: grid;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.criar-sala label {
+  display: grid;
+  gap: 7px;
+  color: #d5d5d5;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.criar-sala input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #363636;
+  border-radius: 6px;
+  outline: none;
+  background: #0c0c0c;
+  color: #f2f2f2;
+  font-size: 0.9rem;
+}
+
+.criar-sala input::placeholder {
+  color: #777777;
+}
+
+.criar-sala input:focus {
+  border-color: #b93a42;
+}
+
+/* Botões padronizados */
+.criar-sala form > button,
+.botao-copiar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 41px;
+  padding: 10px 14px;
+  border: 1px solid #c52d36;
+  border-radius: 6px;
+  background: #c52d36;
+  color: #ffffff;
+  font-size: 0.87rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.criar-sala form > button {
+  justify-self: start;
+}
+
+.criar-sala form > button:hover,
+.botao-copiar:hover {
+  border-color: #a9232c;
+  background: #a9232c;
+}
+
+.criar-sala form > button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+/* Código de convite */
+.codigo-sucesso {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #393939;
+  border-radius: 8px;
+  background: #151515;
+}
+
+.codigo-sucesso p {
+  margin: 0;
+  color: #c8c8c8;
+  line-height: 1.6;
+}
+
+.codigo-grande {
+  color: #eeeeee;
+  font-size: 1.8rem;
+  letter-spacing: 4px;
+  overflow-wrap: anywhere;
+}
+
+.mensagem-salas,
+.erro-salas {
+  margin-top: 14px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.mensagem-salas {
+  color: #a9d9b5;
+}
+
+.erro-salas {
+  color: #ef8d93;
+}
+
+/* Listagem */
+.lista-salas-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.lista-salas-topo .etiqueta {
+  margin-top: 0;
+}
+
+.contador-salas {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid #383838;
+  border-radius: 6px;
+  color: #cccccc;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.grade-salas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cartao-sala {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #2d2d2d;
+  border-radius: 8px;
+  background: #0d0d0d;
+  transition: border-color 0.2s;
+}
+
+.cartao-sala:hover {
+  border-color: #505050;
+}
+
+.sala-status {
+  display: inline-block;
+  color: #9ac8a5;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.cartao-sala h3 {
+  margin: 12px 0 7px;
+  color: #f1f1f1;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.cartao-sala > p {
+  color: #999999;
+  font-size: 0.85rem;
+}
+
+.sala-codigo {
+  display: grid;
+  gap: 7px;
+  margin: 16px 0 13px;
+  padding: 11px;
+  border: 1px solid #292929;
+  border-radius: 6px;
+  background: #131313;
+}
+
+.sala-codigo span {
+  color: #999999;
+  font-size: 0.76rem;
+}
+
+.sala-codigo strong {
+  color: #eeeeee;
+  letter-spacing: 2px;
+  overflow-wrap: anywhere;
+}
+
+/* Botão secundário para copiar */
+.cartao-sala .botao-copiar {
+  width: 100%;
+  border-color: #393939;
+  background: #191919;
+  color: #eeeeee;
+}
+
+.cartao-sala .botao-copiar:hover {
+  border-color: #666666;
+  background: #242424;
+}
+
+.salas-vazias {
+  padding: 22px 12px;
+  border: 1px dashed #383838;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.salas-vazias h3 {
+  color: #eeeeee;
+}
+
+.salas-vazias p {
+  color: #999999;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.rodape-salas {
+  margin-top: 42px;
+  padding-top: 22px;
+  border-top: 1px solid #292929;
+  color: #777777;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.criar-sala input:focus-visible,
+.criar-sala button:focus-visible,
+.botao-copiar:focus-visible {
+  outline: 2px solid #df454e;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .salas-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .salas-pagina {
+    padding: 22px 16px 38px;
+  }
+
+  .salas-intro {
+    padding: 25px 20px;
+  }
+
+  .criar-sala,
+  .lista-salas {
+    padding: 18px;
+  }
+
+  .grade-salas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .salas-intro h1 {
+    letter-spacing: -0.8px;
+  }
+
+  .codigo-grande {
+    font-size: clamp(1.4rem, 8vw, 1.8rem);
+    letter-spacing: 3px;
+  }
+
+  .lista-salas-topo {
+    align-items: flex-start;
+  }
+}

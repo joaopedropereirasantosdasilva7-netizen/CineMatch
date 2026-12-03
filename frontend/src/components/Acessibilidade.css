@@ -1,0 +1,52 @@
+
+.acessibilidade {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1000;
+    font-family: Arial, sans-serif;
+  }
+  
+  .botao-acessibilidade,
+  .opcoes-acessibilidade button {
+    padding: 12px 16px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background: #181818;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .botao-acessibilidade:focus-visible,
+  .opcoes-acessibilidade button:focus-visible {
+    outline: 3px solid #ff5252;
+    outline-offset: 3px;
+  }
+  
+  .opcoes-acessibilidade {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #222;
+    border: 1px solid #555;
+    border-radius: 10px;
+  }
+  
+  html.texto-grande {
+    font-size: 120%;
+  }
+  
+  html.alto-contraste {
+    filter: contrast(1.5);
+  }
+  
+  @media (max-width: 600px) {
+    .acessibilidade {
+      right: 12px;
+      bottom: 12px;
+    }
+  }
+  

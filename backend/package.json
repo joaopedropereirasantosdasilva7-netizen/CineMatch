@@ -1,0 +1,29 @@
+{
+  "name": "cinematch-backend",
+  "version": "1.0.0",
+  "description": "Backend da plataforma CineMatch",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "cinematch",
+    "cinema",
+    "api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.15.3",
+    "openai": "^7.64.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

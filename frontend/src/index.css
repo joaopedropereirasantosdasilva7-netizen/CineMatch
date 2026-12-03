@@ -1,0 +1,681 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #eeeeee;
+  background: #0b0b0b;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+  background: #0b0b0b;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #d9434c;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: #8f1d25;
+  color: #ffffff;
+}
+
+/* Cabeçalho */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 66px;
+  padding: 12px max(24px, calc((100% - 1180px) / 2));
+  background: rgba(11, 11, 11, 0.97);
+  border-bottom: 1px solid #292929;
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  flex-shrink: 0;
+  color: #f5f5f5;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.logo span {
+  color: #d9434c;
+}
+
+.navegacao {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navegacao a {
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #b8b8b8;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.navegacao a:hover,
+.navegacao a[aria-current='page'] {
+  color: #ffffff;
+  background: #171717;
+  border-color: #333333;
+}
+
+/* Rodapé */
+footer {
+  color: #777777;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .topo {
+    min-height: 60px;
+    padding: 12px 16px;
+  }
+
+  .logo {
+    font-size: 1.05rem;
+  }
+
+  .navegacao {
+    gap: 2px;
+  }
+
+  .navegacao a {
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+}
+
+.conta-usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-usuario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #c62828;
+  color: #fff;
+  font-weight: 700;
+}
+
+.nome-usuario {
+  color: #fff;
+  font-size: 14px;
+}
+
+.botao-sair,
+.link-entrar {
+  padding: 9px 14px;
+  border: 1px solid #c62828;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao-sair:hover,
+.link-entrar:hover {
+  background: #c62828;
+}
+
+@media (max-width: 600px) {
+  .conta-usuario {
+    gap: 6px;
+  }
+
+  .nome-usuario {
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+
+.perfil-container {
+  position: relative;
+}
+
+.perfil-botao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.avatar-usuario {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #164b91;
+  color: white;
+  font-weight: bold;
+}
+
+.nome-usuario {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seta-perfil {
+  font-size: 10px;
+}
+
+.menu-perfil {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 230px;
+  background: #101a2b;
+  border: 1px solid #263852;
+  border-radius: 12px;
+  padding: 10px;
+  z-index: 1000;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.menu-perfil-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border-bottom: 1px solid #263852;
+  margin-bottom: 8px;
+}
+
+.menu-perfil-info strong {
+  color: white;
+}
+
+.menu-perfil-info small {
+  color: #aab7c9;
+  overflow-wrap: anywhere;
+}
+
+.menu-perfil a,
+.menu-perfil .botao-sair {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  color: white;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.menu-perfil a:hover,
+.menu-perfil .botao-sair:hover {
+  background: #20334e;
+}
+
+/* SPLASH SCREEN CINEMATCH */
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #080808;
+  animation: splash-entrada 0.5s ease;
+}
+
+.splash-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: splash-logo-entrada 0.8s ease;
+}
+
+.splash-logo {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(38px, 8vw, 68px);
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.splash-logo span {
+  color: #e50914;
+}
+
+.splash-frase {
+  margin-top: 12px;
+  color: #aaaaaa;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.splash-carregamento {
+  width: 150px;
+  height: 3px;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #292929;
+}
+
+.splash-progresso {
+  width: 40%;
+  height: 100%;
+  border-radius: 10px;
+  background: #e50914;
+  animation: splash-carregar 1.8s ease-in-out forwards;
+}
+
+@keyframes splash-entrada {
+  from {
+      opacity: 0;
+  }
+  to {
+      opacity: 1;
+  }
+}
+
+@keyframes splash-logo-entrada {
+  from {
+      opacity: 0;
+      transform: translateY(15px) scale(0.95);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splash-carregar {
+  from {
+      width: 0%;
+  }
+  to {
+      width: 100%;
+  }
+}
+
+/* =================================
+   CINEMATCH - RESPONSIVIDADE MOBILE
+================================= */
+
+/* Evita rolagem horizontal indesejada */
+html,
+body,
+#root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Cabeçalho */
+.topo {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.navegacao {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+/* Perfil */
+.perfil-container {
+    flex-shrink: 0;
+}
+
+.menu-perfil {
+    max-width: calc(100vw - 24px);
+}
+
+/* Imagens */
+img {
+    height: auto;
+}
+
+/* Botões e campos */
+button,
+input,
+textarea,
+select {
+    max-width: 100%;
+}
+
+button,
+a {
+    touch-action: manipulation;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .topo {
+        padding: 12px 20px;
+    }
+
+    .navegacao {
+        gap: 3px;
+    }
+
+    .navegacao a {
+        padding: 9px 10px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    .topo {
+        position: sticky;
+        top: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .logo {
+        align-self: center;
+        font-size: 1.25rem;
+    }
+
+    .navegacao {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+        width: 100%;
+    }
+
+    .navegacao a {
+        padding: 9px 10px;
+        font-size: 0.78rem;
+    }
+
+    .perfil-container {
+        max-width: 100%;
+    }
+
+    .perfil-botao {
+        gap: 5px;
+    }
+
+    .nome-usuario {
+        max-width: 85px;
+        font-size: 12px;
+    }
+
+    .avatar-usuario {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+    }
+
+    .menu-perfil {
+        right: 0;
+        width: 220px;
+    }
+
+    /* Splash Screen */
+    .splash-logo {
+        font-size: clamp(34px, 11vw, 52px);
+        letter-spacing: 1px;
+    }
+
+    .splash-frase {
+        padding: 0 15px;
+        font-size: 12px;
+    }
+
+    .splash-carregamento {
+        width: 130px;
+    }
+}
+
+/* Celulares pequenos */
+@media (max-width: 380px) {
+    .topo {
+        padding: 10px 8px;
+    }
+
+    .navegacao {
+        gap: 2px;
+    }
+
+    .navegacao a {
+        padding: 8px 7px;
+        font-size: 0.72rem;
+    }
+
+    .nome-usuario {
+        max-width: 65px;
+    }
+}
+
+/* =====================================
+   CINEMATCH - SISTEMA DE TEMAS
+===================================== */
+
+/* TEMA ESCURO - PADRÃO */
+:root {
+  --cor-fundo: #0b0b0b;
+  --cor-superficie: #181818;
+  --cor-superficie-secundaria: #222222;
+  --cor-borda: #303030;
+  --cor-texto: #eeeeee;
+  --cor-texto-secundario: #aaaaaa;
+  --cor-destaque: #e50914;
+  --cor-cabecalho: rgba(11, 11, 11, 0.97);
+}
+
+/* TEMA CLARO */
+:root[data-theme="claro"] {
+  --cor-fundo: #f4f5f7;
+  --cor-superficie: #ffffff;
+  --cor-superficie-secundaria: #eeeeee;
+  --cor-borda: #dddddd;
+  --cor-texto: #202124;
+  --cor-texto-secundario: #666666;
+  --cor-destaque: #d71920;
+  --cor-cabecalho: rgba(255, 255, 255, 0.97);
+}
+
+/* APLICAÇÃO GLOBAL */
+html,
+body,
+#root {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+body {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+/* CABEÇALHO */
+.topo {
+  background: var(--cor-cabecalho);
+  border-bottom-color: var(--cor-borda);
+}
+
+.logo {
+  color: var(--cor-texto);
+}
+
+.navegacao a {
+  color: var(--cor-texto-secundario);
+}
+
+.navegacao a:hover,
+.navegacao a[aria-current='page'] {
+  color: var(--cor-texto);
+  background: var(--cor-superficie-secundaria);
+  border-color: var(--cor-borda);
+}
+
+/* MENU DO USUÁRIO */
+.menu-perfil {
+  background: var(--cor-superficie);
+  border-color: var(--cor-borda);
+}
+
+.menu-perfil-info {
+  border-bottom-color: var(--cor-borda);
+}
+
+.menu-perfil-info strong,
+.menu-perfil a,
+.menu-perfil .botao-sair {
+  color: var(--cor-texto);
+}
+
+.menu-perfil-info small {
+  color: var(--cor-texto-secundario);
+}
+
+.menu-perfil a:hover,
+.menu-perfil .botao-sair:hover {
+  background: var(--cor-superficie-secundaria);
+}
+
+/* CONFIGURAÇÕES */
+.configuracoes-container {
+  color: var(--cor-texto);
+}
+
+.configuracoes-card {
+  background: var(--cor-superficie);
+  border-color: var(--cor-borda);
+}
+
+.configuracoes-card h2,
+.config-opcao strong,
+.config-tema strong {
+  color: var(--cor-texto);
+}
+
+.configuracoes-card p,
+.config-opcao small,
+.config-tema small {
+  color: var(--cor-texto-secundario);
+}
+
+.config-opcao,
+.config-tema {
+  border-bottom-color: var(--cor-borda);
+}
+
+.config-tema select {
+  background: var(--cor-superficie-secundaria);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+
+.config-voltar {
+  color: var(--cor-texto-secundario);
+}
+
+/* TRANSIÇÃO SUAVE */
+.configuracoes-card,
+.menu-perfil,
+.config-tema select {
+  transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
+}
+

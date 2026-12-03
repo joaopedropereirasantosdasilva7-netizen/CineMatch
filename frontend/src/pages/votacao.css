@@ -1,0 +1,312 @@
+
+.votacao-pagina {
+    width: 100%;
+    max-width: 1180px;
+    min-height: 80vh;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+    color: #eeeeee;
+  }
+  
+  .votacao-cabecalho {
+    padding: 30px;
+    border: 1px solid #2d2d2d;
+    border-radius: 9px;
+    background: #111111;
+  }
+  
+  .votacao-etiqueta {
+    margin: 0 0 12px;
+    color: #d75b63;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  
+  .votacao-cabecalho h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    letter-spacing: -1px;
+    line-height: 1.2;
+  }
+  
+  .votacao-cabecalho h1 span {
+    color: #df454e;
+  }
+  
+  .votacao-cabecalho > p:not(.votacao-etiqueta) {
+    max-width: 620px;
+    color: #a5a5a5;
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+  
+  .votacao-codigo {
+    display: inline-grid;
+    gap: 5px;
+    margin-top: 10px;
+    padding: 11px 14px;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    background: #0b0b0b;
+  }
+  
+  .votacao-codigo span {
+    color: #999999;
+    font-size: 0.75rem;
+  }
+  
+  .votacao-codigo strong {
+    letter-spacing: 2px;
+  }
+  
+  .votacao-conteudo {
+    margin-top: 30px;
+  }
+  
+  .votacao-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #292929;
+  }
+  
+  .votacao-titulo h2 {
+    margin: 0 0 7px;
+    font-size: 1.3rem;
+  }
+  
+  .votacao-titulo p {
+    margin: 0;
+    color: #999999;
+    font-size: 0.86rem;
+  }
+  
+  .votacao-contador {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    border: 1px solid #363636;
+    border-radius: 6px;
+    color: #cccccc;
+    font-size: 0.8rem;
+  }
+  
+  .votacao-grade {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  
+  .votacao-filme {
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #2b2b2b;
+    border-radius: 8px;
+    background: #111111;
+    color: #eeeeee;
+    text-align: left;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  
+  .votacao-filme:hover {
+    border-color: #666666;
+  }
+  
+  .votacao-filme.selecionado {
+    border-color: #d9434c;
+    background: #191011;
+  }
+  
+  .votacao-cartaz {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: #1a1a1a;
+  }
+  
+  .votacao-cartaz img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .votacao-sem-cartaz {
+    padding: 10px;
+    color: #d75b63;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-align: center;
+  }
+  
+  .votacao-filme-info {
+    display: grid;
+    gap: 8px;
+    padding: 13px;
+  }
+  
+  .votacao-filme-info strong {
+    font-size: 0.93rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  
+  .votacao-filme-info > span {
+    color: #999999;
+    font-size: 0.78rem;
+  }
+  
+  .votacao-filme-info .votacao-votos {
+    color: #d8a3a6;
+  }
+  
+  .votacao-selecao {
+    display: block;
+    margin: 0 13px 13px;
+    padding: 9px 8px;
+    border: 1px solid #363636;
+    border-radius: 5px;
+    color: #cccccc;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  
+  .votacao-filme.selecionado .votacao-selecao {
+    border-color: #c52d36;
+    background: #c52d36;
+    color: #ffffff;
+  }
+  
+  .votacao-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 17px;
+    border: 1px solid #2d2d2d;
+    border-radius: 8px;
+    background: #111111;
+  }
+  
+  .votacao-acoes p {
+    margin: 0;
+    color: #a9d9b5;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+  
+  .votacao-botao {
+    flex-shrink: 0;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid #c52d36;
+    border-radius: 6px;
+    background: #c52d36;
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .votacao-botao:hover:not(:disabled) {
+    border-color: #a9232c;
+    background: #a9232c;
+  }
+  
+  .votacao-botao:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  
+  .votacao-estado,
+  .votacao-erro {
+    padding: 22px;
+    border: 1px solid #2d2d2d;
+    border-radius: 8px;
+    color: #aaaaaa;
+    line-height: 1.6;
+  }
+  
+  .votacao-erro {
+    color: #ef8d93;
+  }
+  
+  .votacao-filme:focus-visible,
+  .votacao-botao:focus-visible {
+    outline: 2px solid #df454e;
+    outline-offset: 3px;
+  }
+  
+  @media (max-width: 900px) {
+    .votacao-grade {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 650px) {
+    .votacao-pagina {
+      padding: 22px 16px 36px;
+    }
+  
+    .votacao-cabecalho {
+      padding: 24px 20px;
+    }
+  
+    .votacao-grade {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  
+    .votacao-acoes {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  
+    .votacao-botao {
+      width: 100%;
+    }
+  }
+  
+  .votacao-posicao {
+    display: inline-block;
+    width: fit-content;
+    padding: 7px 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #252d40;
+    color: #ffffff;
+  }
+  
+  .votacao-posicao.posicao-1 {
+    background: #d6a72c;
+    color: #171717;
+  }
+  
+  .votacao-posicao.posicao-2 {
+    background: #a7b0bd;
+    color: #171717;
+  }
+  
+  .votacao-posicao.posicao-3 {
+    background: #a66b42;
+    color: #ffffff;
+  }
+
+  .votacao-nomes-votantes {
+  display: block;
+  font-size: 13px;
+  color: #aeb8c8;
+  line-height: 1.5;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+ }

@@ -1,0 +1,120 @@
+
+.configuracoes-container {
+    width: min(900px, 90%);
+    margin: 60px auto;
+    color: #fff;
+}
+
+.configuracoes-cabecalho {
+    margin-bottom: 35px;
+}
+
+.configuracoes-etiqueta {
+    color: #e50914;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.configuracoes-cabecalho h1 {
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.configuracoes-cabecalho p,
+.configuracoes-card > p {
+    color: #aaa;
+}
+
+.configuracoes-card {
+    background: #181818;
+    border: 1px solid #292929;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.configuracoes-card h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.config-opcao,
+.config-tema {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #303030;
+}
+
+.config-opcao:last-child,
+.config-tema:last-child {
+    border-bottom: none;
+}
+
+.config-opcao span,
+.config-tema span {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.config-opcao small,
+.config-tema small {
+    color: #999;
+}
+
+.config-opcao input {
+    width: 19px;
+    height: 19px;
+    accent-color: #e50914;
+    cursor: pointer;
+}
+
+.config-tema select {
+    background: #252525;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.config-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #e50914;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.config-link:hover {
+    color: #ff454d;
+}
+
+.config-voltar {
+    display: inline-block;
+    margin: 10px 0 40px;
+    color: #aaa;
+    text-decoration: none;
+}
+
+.config-voltar:hover {
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .configuracoes-container {
+        margin-top: 35px;
+    }
+
+    .configuracoes-cabecalho h1 {
+        font-size: 29px;
+    }
+
+    .configuracoes-card {
+        padding: 18px;
+    }
+}

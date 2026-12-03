@@ -1,0 +1,16 @@
+﻿# Dependências
+node_modules/
+
+# Arquivos privados e chaves
+.env
+.env.*
+!.env.example
+
+# Arquivos gerados
+dist/
+build/
+
+# Sistema
+.DS_Store
+
+backend/teste.http
